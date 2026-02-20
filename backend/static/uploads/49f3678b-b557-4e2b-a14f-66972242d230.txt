@@ -1,0 +1,359 @@
+Build a multi-platform secure chat + disguised news platform with:
+
+Simple architecture
+
+Clean, readable code
+
+Minimal abstraction
+
+Easy debugging
+
+Upgrade-safe structure
+
+Human-friendly naming
+
+No unnecessary complexity
+
+The code must prioritize:
+
+Readability > Maintainability > Security > Performance > Feature Quantity
+
+🧱 TECH STACK (MANDATORY)
+
+Frontend:
+
+Flutter (Single codebase for Web + Android + iOS + Desktop)
+
+Backend:
+
+Python FastAPI (Async)
+
+Database:
+
+PostgreSQL
+
+Cache / Queue:
+
+Redis
+
+Realtime Messaging:
+
+WebSocket (Native or FastAPI compatible)
+
+Deployment:
+
+Docker Compose
+
+📰 PUBLIC APPLICATION BEHAVIOR
+
+Default state = Newspaper / News Website UI.
+
+Must include:
+
+News feed UI
+
+Search bar
+
+If special hidden keyword is searched → Redirect to Login Screen.
+
+🔐 AUTHENTICATION SYSTEM
+
+Rules:
+
+No user signup
+
+Users created only by Admin
+
+Password never stored client-side
+
+Session stored only in RAM memory
+
+Page refresh forces logout
+
+Preferred Login Security:
+
+Server stored salted password hash
+
+Challenge → Response login flow
+
+👥 USER ROLES
+Admin
+
+Can:
+
+Create users
+
+Delete users
+
+Disable users
+
+Remove friendships
+
+View basic system logs
+
+User
+
+Can:
+
+Search users by username
+
+Send friend request
+
+Accept friend request
+
+Chat only with accepted friends
+
+🤝 FRIEND SYSTEM (REQUIRED MODEL)
+
+Must use:
+Request → Accept → Friendship Established
+
+Security Requirements:
+
+Prevent username brute enumeration
+
+Rate limit friend requests
+
+Prevent duplicate requests
+
+Prevent self add
+
+💬 CHAT SYSTEM REQUIREMENTS
+
+Must Support:
+
+One-to-One chat only
+
+WebSocket realtime messages
+
+Message history storage
+
+Offline message delivery
+
+Before sending message verify:
+
+Friendship exists
+
+Token valid
+
+Account active
+
+🎨 THEME SYSTEM
+
+Must Support:
+
+Multiple themes
+
+Runtime switching
+
+Rules:
+
+Theme stored only in memory
+
+Refresh resets theme
+
+🛡 SECURITY REQUIREMENTS
+1️⃣ DDoS Protection
+
+Limit:
+
+60 requests per minute per IP
+
+
+Implement at:
+
+Reverse proxy layer
+
+Backend Redis limiter
+
+2️⃣ Traffic Queue Management
+
+When system load is high:
+Queue requests.
+
+Priority Order:
+
+Admin
+
+Login
+
+Chat
+
+Public News
+
+Reject requests when queue full.
+
+3️⃣ BREACH DETECTION + LOCKDOWN MODE
+
+If suspicious attack detected:
+
+System enters LOCKDOWN:
+
+Disable login
+
+Disable chat
+
+Disable admin APIs
+
+Disable WebSockets
+
+Only show Newspaper UI
+
+Use global Redis system state flag.
+
+🗂 BACKEND PROJECT STRUCTURE (MANDATORY)
+backend/
+ ├ main.py
+ ├ routes/
+ ├ models/
+ ├ services/
+ ├ middleware/
+ ├ security/
+ ├ websocket/
+ ├ utils/
+ ├ config/
+
+📱 FLUTTER PROJECT STRUCTURE (MANDATORY)
+lib/
+ ├ screens/
+ ├ widgets/
+ ├ services/
+ ├ models/
+ ├ theme/
+ ├ state/
+
+
+State Management:
+Use only:
+
+Riverpod OR Provider
+
+🗄 DATABASE REQUIREMENTS
+
+Tables Required:
+
+users
+
+friendships
+
+messages
+
+admin_logs
+
+Rules:
+
+Use UUID primary keys
+
+Add proper indexing
+
+Use foreign key constraints
+
+🧠 CODE QUALITY RULES (VERY IMPORTANT)
+
+Must Follow:
+
+Small functions
+
+Clear naming
+
+Low nesting depth
+
+Centralized config
+
+Minimal dependencies
+
+MUST AVOID
+
+❌ Complex architecture patterns
+❌ Microservices splitting
+❌ Over-engineered abstractions
+❌ Generic-heavy frameworks
+❌ Reflection / metaprogramming
+❌ Massive inheritance chains
+
+👨‍💻 HUMAN MAINTAINABILITY STANDARD
+
+Code should feel like:
+Senior developer → writing for junior maintainers.
+
+Rules:
+
+Comment WHY not WHAT
+
+Functions < 50 lines ideal
+
+Files < 400 lines ideal
+
+No magic numbers
+
+No hidden side effects
+
+⚡ PERFORMANCE BASELINE TARGET
+
+Single Server Target:
+
+5,000 concurrent users stable
+
+Must be horizontally scalable later.
+
+🐳 DEPLOYMENT REQUIREMENT
+
+Must run using:
+
+docker compose up
+
+
+Must include:
+
+Backend
+
+PostgreSQL
+
+Redis
+
+Nginx
+
+📦 REQUIRED OUTPUT FROM AI AGENT
+
+Must Generate:
+
+Full Backend Source Code
+
+Flutter Frontend Source Code
+
+SQL Database Schema
+
+Docker Compose Setup
+
+Admin Panel UI
+
+Chat UI
+
+Security Middleware
+
+Rate Limiter
+
+Queue System
+
+Lockdown Kill Switch Logic
+
+🧭 DEVELOPMENT PHILOSOPHY
+
+The system must be:
+
+Predictable
+
+Replaceable
+
+Easy to debug
+
+Easy to extend
+
+Safe to refactor
+
+Never optimize prematurely.
+
+🚨 FINAL RULE
+
+If forced to choose:
+Always choose simpler code over clever code.

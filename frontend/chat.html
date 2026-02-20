@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat - The Daily Observer</title>
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/chat.css">
+</head>
+<body class="chat-page">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h3>Chat</h3>
+            <button id="logout-btn" class="logout-btn">Logout</button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="sidebar-tabs">
+            <button class="active" data-tab="friends">Friends</button>
+            <button data-tab="pending">Pending <span id="pending-badge" class="tab-badge" style="display:none">0</span></button>
+            <button data-tab="search">Search</button>
+        </div>
+
+        <!-- Friends tab -->
+        <div id="tab-friends" class="sidebar-content">
+            <div id="friends-list"></div>
+        </div>
+
+        <!-- Pending tab -->
+        <div id="tab-pending" class="sidebar-content" style="display:none">
+            <div id="pending-list"></div>
+        </div>
+
+        <!-- Search tab -->
+        <div id="tab-search" class="sidebar-content" style="display:none">
+            <div class="user-search-container">
+                <input type="text" id="user-search-input" placeholder="Search by username...">
+            </div>
+            <div id="search-results" class="search-results"></div>
+        </div>
+    </aside>
+
+    <!-- Chat main area -->
+    <main class="chat-main">
+        <!-- No chat selected state -->
+        <div id="no-chat" class="no-chat-selected">
+            Select a friend to start chatting
+        </div>
+
+        <!-- Active chat (hidden until a friend is selected) -->
+        <div id="chat-active" style="display:none;flex-direction:column;flex:1;">
+            <div class="chat-header">
+                <h3 id="chat-friend-name"></h3>
+                <span class="status" id="chat-friend-status"></span>
+            </div>
+
+            <div id="messages" class="messages-container"></div>
+
+            <div class="message-input-container">
+                <input type="file" id="file-input" style="display:none">
+                <button id="attach-btn" class="attach-btn" title="Send a file or photo">📎</button>
+                <input type="text" id="message-input" placeholder="Type a message..." maxlength="2000">
+                <button id="send-btn" class="send-btn">Send</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+</html>

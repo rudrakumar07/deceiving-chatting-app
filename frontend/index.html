@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Daily Observer</title>
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/newspaper.css">
+</head>
+<body>
+
+    <!-- Masthead -->
+    <header class="masthead">
+        <h1>The Daily Observer</h1>
+        <p class="date-line" id="date-line"></p>
+    </header>
+
+    <!-- Navigation / Search -->
+    <nav class="nav-bar">
+        <div class="categories">
+            <a href="#">World</a>
+            <a href="#">Business</a>
+            <a href="#">Technology</a>
+            <a href="#">Science</a>
+            <a href="#">Health</a>
+            <a href="#">Sports</a>
+            <a href="#">Culture</a>
+        </div>
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Search articles...">
+            <button id="search-btn">Search</button>
+        </div>
+    </nav>
+
+    <!-- Featured Article -->
+    <main class="articles-container">
+        <div id="featured-article" class="featured-article"></div>
+
+        <!-- Article Grid -->
+        <div id="articles-grid" class="articles-grid">
+            <p>Loading articles...</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>The Daily Observer &copy; 2026. All rights reserved.</p>
+        <p>Independent journalism since 1952.</p>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/newspaper.js"></script>
+
+    <script>
+        // Set today's date in the masthead
+        document.getElementById("date-line").textContent =
+            new Date().toLocaleDateString("en-US", {
+                weekday: "long", year: "numeric", month: "long", day: "numeric"
+            });
+    </script>
+</body>
+</html>

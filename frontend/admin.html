@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - The Daily Observer</title>
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-page">
+
+    <!-- Top bar -->
+    <header class="admin-topbar">
+        <h2>Admin Dashboard</h2>
+        <div class="topbar-actions">
+            <a href="#" id="goto-chat" class="topbar-btn">Open Chat</a>
+            <button id="logout-btn" class="logout-btn">Logout</button>
+        </div>
+    </header>
+
+    <!-- Navigation tabs -->
+    <nav class="admin-tabs">
+        <button class="active" data-panel="users">Users</button>
+        <button data-panel="logs">Logs</button>
+        <button data-panel="settings">Settings</button>
+    </nav>
+
+    <!-- Content -->
+    <div class="admin-content">
+
+        <!-- Users panel -->
+        <div id="panel-users" class="admin-panel active">
+
+            <!-- Create user form -->
+            <div class="admin-card">
+                <h3>Create New User</h3>
+                <div id="create-user-msg" class="status-msg" style="display:none"></div>
+                <form id="create-user-form" class="admin-form">
+                    <div class="form-group">
+                        <label for="new-username">Username</label>
+                        <input type="text" id="new-username" required maxlength="32">
+                    </div>
+                    <div class="form-group">
+                        <label for="new-password">Password</label>
+                        <input type="text" id="new-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-display-name">Display Name</label>
+                        <input type="text" id="new-display-name" required maxlength="64">
+                    </div>
+                    <div class="form-group">
+                        <label for="new-role">Role</label>
+                        <select id="new-role">
+                            <option value="user">User</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <button type="submit" class="submit-btn">Create User</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Users table -->
+            <div class="admin-card">
+                <h3>All Users</h3>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Display Name</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-tbody">
+                        <tr><td colspan="6">Loading...</td></tr>
+                    </tbody>
+                </table>
+                <div id="users-pagination" class="pagination"></div>
+            </div>
+        </div>
+
+        <!-- Logs panel -->
+        <div id="panel-logs" class="admin-panel">
+            <div class="admin-card">
+                <h3>Admin Action Logs</h3>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Action</th>
+                            <th>Target</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logs-tbody">
+                        <tr><td colspan="4">Loading...</td></tr>
+                    </tbody>
+                </table>
+                <div id="logs-pagination" class="pagination"></div>
+            </div>
+        </div>
+
+        <!-- Settings panel -->
+        <div id="panel-settings" class="admin-panel">
+            <div class="admin-card">
+                <h3>File Upload Settings</h3>
+                <p style="font-size:13px;color:var(--text-secondary);margin-bottom:15px;">Adjust limits for chat attachments.</p>
+                <div id="settings-msg" class="status-msg" style="display:none"></div>
+                <form id="settings-form" class="admin-form">
+                    <div class="form-group">
+                        <label for="max-upload-size">Max Upload Size (MB)</label>
+                        <input type="number" id="max-upload-size" min="1" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="allowed-extensions">Allowed Extensions (comma separated)</label>
+                        <input type="text" id="allowed-extensions" required placeholder=".jpg, .png, .pdf">
+                    </div>
+                    <div class="form-group full-width">
+                        <button type="submit" class="submit-btn">Save Settings</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="admin-card">
+                <h3>Security: Lockdown Mode</h3>
+                <p style="font-size:13px;color:var(--text-secondary);margin-bottom:15px;">Emergency mode: freezes all user activity. Only admins can log in.</p>
+                <button id="lockdown-btn" class="submit-btn danger" style="width:auto; padding: 10px 20px;">Activate Lockdown</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/admin.js"></script>
+
+    <script>
+        // "Open Chat" link navigates to the chat page.
+        // The session token is already in sessionStorage and will be available there.
+        document.getElementById("goto-chat").addEventListener("click", function (e) {
+            e.preventDefault();
+            window.location.href = "chat.html";
+        });
+    </script>
+</body>
+</html>

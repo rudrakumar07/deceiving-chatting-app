@@ -1,0 +1,252 @@
+/* ==========================================================
+   Newspaper layout styles
+   ========================================================== */
+
+/* --- Masthead --- */
+.masthead {
+    text-align: center;
+    padding: 30px 20px 15px;
+    border-bottom: 4px double var(--border);
+}
+
+.masthead h1 {
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+}
+
+.masthead .date-line {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+/* --- Navigation / Search --- */
+.nav-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-secondary);
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.nav-bar .categories {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.nav-bar .categories a {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    transition: color 0.2s;
+}
+
+.nav-bar .categories a:hover {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.search-container {
+    display: flex;
+    gap: 8px;
+}
+
+.search-container input {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--input-bg);
+    color: var(--text-primary);
+    width: 200px;
+    font-size: 13px;
+}
+
+.search-container button {
+    padding: 6px 14px;
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    transition: background 0.2s;
+}
+
+.search-container button:hover {
+    background: var(--accent-hover);
+}
+
+/* --- Article grid --- */
+.articles-container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.featured-article {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+}
+
+.featured-article h2 {
+    font-size: 32px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.featured-article .subtitle {
+    font-size: 18px;
+    color: var(--text-secondary);
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.featured-article .meta {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.featured-article .summary {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+.article-card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+    background: var(--bg-card);
+    transition: box-shadow 0.2s;
+}
+
+.article-card:hover {
+    box-shadow: 0 4px 12px var(--shadow);
+}
+
+.article-card .category {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.article-card h3 {
+    font-size: 20px;
+    line-height: 1.3;
+    margin-bottom: 8px;
+}
+
+.article-card .meta {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+}
+
+.article-card .summary {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* --- Article detail modal --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 500;
+}
+
+.modal-content {
+    background: var(--bg-card);
+    border-radius: 8px;
+    padding: 30px;
+    max-width: 700px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.modal-content .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.modal-content h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.modal-content .subtitle {
+    font-style: italic;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+}
+
+.modal-content .meta {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+.modal-content .content {
+    font-size: 16px;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+/* --- Footer --- */
+.site-footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 2px solid var(--border);
+    margin-top: 40px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 600px) {
+    .masthead h1 {
+        font-size: 28px;
+    }
+
+    .articles-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-article h2 {
+        font-size: 24px;
+    }
+}
