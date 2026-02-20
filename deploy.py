@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
 """
-deploy.py — Modern Local development setup script.
-
 Sets up everything needed to run the app on localhost:
   PostgreSQL, Redis, Python venv, .env, then launches uvicorn.
 
-Tested on: Ubuntu 20.04+, Debian 11+, Kali Linux.
+  Tested on: Ubuntu 20.04+, Debian 11+, Kali Linux.
 
 Usage:
-    sudo python3 deploy.py              # interactive — prompts for values
-    sudo python3 deploy.py --defaults   # non-interactive — uses all defaults
+    sudo python3 deploy.py              # interactive
+    sudo python3 deploy.py --defaults   # non-interactive
     sudo python3 deploy.py --run        # setup + immediately start the server
     sudo python3 deploy.py --status     # check if all services are running
     sudo python3 deploy.py --clean      # remove venv, .env, and optionally the DB
