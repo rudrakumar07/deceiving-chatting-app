@@ -43,23 +43,28 @@ This app was built with a "Security First" mindset:
 
 ---
 
-## 🛠️ Installation & Setup
+## 🛠️ Deployment & Management
 
-We use a custom `deploy.py` script to handle the heavy lifting (database setup, venv creation, Redis config).
+The project includes a robust `deploy.py` script to automate environment setup, database configuration, and server management.
 
-### Requirements
-- Ubuntu/Debian (tested on 20.04+)
-- Python 3.9+
-- PostgreSQL & Redis
+### Commands
+
+| Option | Description |
+| :--- | :--- |
+| `--run` | **Standard Setup.** Performs full environment setup (venv, dependencies, .env, DB migrations) and launches the server immediately. |
+| `--just-run`, `-j` | **Fast Start.** Skips all setup checks and launches the server. Requires an existing environment and configuration. |
+| `--defaults` | **CI/Non-interactive.** Sets up the environment using default values without prompting for user input. |
+| `--status` | **Health Check.** Verifies the status of required services (PostgreSQL, Redis) and the Python environment. |
+| `--clean` | **Reset.** Wipes the local virtual environment and configuration files. Optionally offers to drop the database. |
+| `-h`, `--help` | Shows the help message with all available options. |
 
 ### First Time Setup
 ```bash
 sudo python3 deploy.py --run
 ```
-Follow the prompts to set up your DB and admin credentials.
+Follow the prompts to configure your database and create the initial admin account.
 
-### Subsequent Runs
-To skip setup and just start the server:
+### Quick Launch
 ```bash
 sudo python3 deploy.py --just-run
 ```
